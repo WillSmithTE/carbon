@@ -31,7 +31,7 @@ export interface OptionGroupHeaderProps extends TagProps {
 const OptionGroupHeader = React.forwardRef(
   (
     { label, icon, style, id, children, ...rest }: OptionGroupHeaderProps,
-    ref: React.ForwardedRef<HTMLDivElement>,
+    ref: React.ForwardedRef<HTMLLIElement>,
   ) => {
     const internalIdRef = useRef(id || guid());
 
@@ -52,7 +52,7 @@ const OptionGroupHeader = React.forwardRef(
         {children || (
           <>
             {icon && <Icon type={icon} />}
-            <h4>{label}</h4>
+            <span>{label}</span>
           </>
         )}
       </StyledOptionGroupHeader>

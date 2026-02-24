@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import StyledIcon from "../../icon/icon.style";
 
-const StyledOptionGroupHeader = styled.div`
+const StyledOptionGroupHeader = styled.li`
   box-sizing: border-box;
   position: absolute;
   height: 40px;
@@ -10,9 +10,11 @@ const StyledOptionGroupHeader = styled.div`
   display: flex;
   align-items: center;
   width: 100%;
+  list-style: none;
 
-  h4 {
+  span {
     font-size: 12px;
+    font-weight: 700;
     text-transform: uppercase;
     line-height: 18px;
     text-align: left;
