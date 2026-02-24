@@ -5,21 +5,20 @@ import OptionGroupHeader from ".";
 test("should render the `label` and `icon` when no children are provided", () => {
   render(<OptionGroupHeader label="foo" icon="shop" />);
 
-  expect(screen.getByRole("heading", { name: "foo", level: 4 })).toBeVisible();
+  expect(screen.getByText("foo")).toBeVisible();
+  expect(screen.getByText("foo").tagName).toBe("SPAN");
   expect(screen.getByTestId("icon")).toBeVisible();
 });
 
 test("should not render the `label` and `icon` when `children` are passed", () => {
   render(
     <OptionGroupHeader label="foo" icon="shop">
-      <h2>bar</h2>
+      <span>bar</span>
     </OptionGroupHeader>,
   );
 
-  expect(screen.getByRole("heading", { name: "bar", level: 2 })).toBeVisible();
-  expect(
-    screen.queryByRole("heading", { name: "foo", level: 4 }),
-  ).not.toBeInTheDocument();
+  expect(screen.getByText("bar")).toBeVisible();
+  expect(screen.queryByText("foo")).not.toBeInTheDocument();
   expect(screen.queryByTestId("icon")).not.toBeInTheDocument();
 });
 
@@ -50,4 +49,10 @@ test("should trigger a console warning when no label or children are provided", 
     "OptionGroupHeader requires either a label or children to be provided",
   );
   spy.mockRestore();
+});
+
+test("should render as an li element", () => {
+  render(<OptionGroupHeader label="foo" data-role="header" />);
+
+  expect(screen.getByTestId("header").tagName).toBe("LI");
 });
